@@ -8,6 +8,8 @@ It was developed and tested with an **HP OfficeJet 8010 series printer enrolled 
 
 > **Unofficial project:** this project is independent and is not affiliated with, sponsored by, or endorsed by HP Inc. HP and Instant Ink are trademarks of HP Inc. Those names are used only to identify compatible products and services. This project does not use the HP logo or HP visual branding.
 
+The [v1.0.4 release](https://github.com/paolofaz/ha-printer-page-plan-monitor/releases/tag/v1.0.4) adds tricolor ink monitoring. Thanks to Marco ([@ilCiops](https://github.com/paolofaz/ha-printer-page-plan-monitor/pull/1)) for contributing it.
+
 ## Features
 
 - Reads `SubscriptionImpressions` directly from the printer over the local network.
@@ -15,9 +17,9 @@ It was developed and tested with an **HP OfficeJet 8010 series printer enrolled 
 - Separates monthly pages and rollover pages.
 - Shows total remaining pages.
 - Handles monthly renewal and carries unused monthly pages into rollover up to a user-configured cap.
-- Reads black, cyan, magenta and yellow ink levels when exposed by the printer.
+- Reads black, cyan, magenta, yellow and tricolor ink levels when reported by the printer.
 - Polls locally every 120 seconds.
-- Persists billing state across Home Assistant restarts; since v1.0.3 unchanged billing state is not rewritten to disk.
+- Persists billing state across Home Assistant restarts and writes it to disk only when it changes.
 - Supports manual realignment from the integration options.
 - Provides diagnostics and removes its own stored billing state when the config entry is deleted.
 - Includes original vendor-neutral branding locally in the integration.
@@ -36,7 +38,7 @@ The XML must contain:
 <SubscriptionImpressions>...</SubscriptionImpressions>
 ```
 
-Ink-level sensors additionally use `ConsumableRawPercentageLevelRemaining` for Black, Cyan, Magenta and Yellow consumables.
+Ink-level sensors additionally use `ConsumableRawPercentageLevelRemaining` for Black, Cyan, Magenta, Yellow and CyanMagentaYellow (tricolor) consumables.
 
 The subscription page balance itself is initialized from the values the user sees in the subscription account. From that point onward, local page-counter deltas update the Home Assistant sensors.
 
@@ -115,6 +117,9 @@ The integration creates:
 - Cyan ink
 - Magenta ink
 - Yellow ink
+- Tricolor ink
+
+Ink-level sensors support long-term statistics. If the printer does not report a tricolor level, the tricolor sensor shows an unknown value.
 
 Sensor names are localized in English and Italian.
 
@@ -150,7 +155,7 @@ A printer is a candidate for compatibility if `ProductUsageDyn.xml` is reachable
 
 - Subscription rules can differ by plan, country, or future provider changes. The rollover cap is therefore configurable rather than hard-coded.
 - If the printer does not expose `SubscriptionImpressions`, subscription-page monitoring cannot work with this integration.
-- Ink sensors only appear with values when the corresponding LEDM consumable data is available.
+- Ink-level sensors report an unknown value when the corresponding LEDM consumable data is unavailable.
 
 # 🍺 Support the Project
 
