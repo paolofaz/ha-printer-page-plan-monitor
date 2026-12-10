@@ -101,6 +101,7 @@ SENSORS = (
     ),
     PagePlanSensorDescription(
         key="ink_tricolor",
+        state_class=SensorStateClass.MEASUREMENT,
         translation_key="ink_tricolor",
         native_unit_of_measurement=PERCENTAGE,
         icon="mdi:water-opacity",

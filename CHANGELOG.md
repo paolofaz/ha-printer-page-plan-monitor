@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.0.4
+
+- Add a tricolor ink-level sensor for compatible HP printers (contributed by [@ilCiops](https://github.com/paolofaz/ha-printer-page-plan-monitor/pull/1)).
+- Enable long-term statistics for the tricolor sensor, as for the other ink sensors.
+- Add parser regression tests for tricolor, separate cartridges, and an empty cartridge.
+
 ## 1.0.3 — 2026-11-26
 
 - Skip identical billing state writes while preserving changed counters and dates.
