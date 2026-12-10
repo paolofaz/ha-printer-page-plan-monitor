@@ -40,18 +40,12 @@ Ink-level sensors additionally use `ConsumableRawPercentageLevelRemaining` for B
 
 The subscription page balance itself is initialized from the values the user sees in the subscription account. From that point onward, local page-counter deltas update the Home Assistant sensors.
 
-## Installation with HACS
+## Installation with Marketplace
 
 The maintained Home Assistant baseline is **2026.11.0** (declared in `hacs.json`). Earlier versions are not certified; an automated import check uses the declared HA Core version.
 
-Until this repository is included in the default HACS catalog:
-
-1. Open HACS.
-2. Add `https://github.com/paolofaz/ha-printer-page-plan-monitor` as a **Custom repository**.
-3. Select category **Integration**.
-4. Install **Printer Page Plan Monitor for HP Instant Ink**.
-5. Restart Home Assistant.
-6. Go to **Settings → Devices & services → Add integration → Printer Page Plan Monitor for HP Instant Ink**.
+1. Open **Settings → Marketplace**, select **Add from link**, and enter `https://github.com/paolofaz/ha-printer-page-plan-monitor`. If prompted, connect GitHub to add the custom repository.
+2. Open **Printer Page Plan Monitor for HP Instant Ink**, select **Install**, and follow the setup flow.
 
 ## Manual installation
 
